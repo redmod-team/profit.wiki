@@ -26,4 +26,4 @@ While the main scope are data from simulation codes, one may fit any input-outpu
 ## Related methods
 
 * [Response surface modeling](https://en.wikipedia.org/wiki/Response_surface_methodology), i.e. fitting surface through to represent smooth input-output relations in scattered data
-* Factor analysis, principal component analysis: dimensionality reduction by linear combination of most important variables. Works only for linear relations.
+* Factor analysis, principal component analysis, singular value decomposition: dimensionality reduction by linear combination of most important variables. Works only for linear relations.
