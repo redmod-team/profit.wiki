@@ -1,3 +1,3 @@
 ## Mission statement
 
-_Probabilistic reduced order model fitting with interactive tools_
+_Make life easier for anyone who wants to study parametric dependencies of simulation models._
