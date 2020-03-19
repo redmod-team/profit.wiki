@@ -17,3 +17,13 @@ While the main scope are data from simulation codes, one may fit any input-outpu
 * Browser-based UI for exploration, visualization and use by non-programmers
 * Template engine for starting simulation runs
 
+## Backend codes
+
+* ChaosPy for polynomial regression and PCE
+* GPFlow for Gaussian process regression
+* Tensorflow, possibly JAX/FLAX for optimization and artificial neural networks 
+
+## Related methods
+
+* [Response surface modeling](https://en.wikipedia.org/wiki/Response_surface_methodology), i.e. fitting surface through to represent smooth input-output relations in scattered data
+* Factor analysis, principal component analysis: dimensionality reduction by linear combination of most important variables. Works only for linear relations.
