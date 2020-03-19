@@ -9,7 +9,7 @@ In particular this means
 * Construct surrogate models
 * Find representation in reduced dimensionality
 
-While the main scope are data from simulation codes, one may fit any input-output relation to data.
+While the main scope are data from simulation codes, one may fit any input-output relation.
 
 ## Key features
 
