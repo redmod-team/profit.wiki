@@ -16,3 +16,4 @@ While the main scope are data from simulation codes, one may fit any input-outpu
 * Python API that hides complexity per default but allows tuning for experts
 * Browser-based UI for exploration, visualization and use by non-programmers
 * Template engine for starting simulation runs
+
