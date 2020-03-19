@@ -1,6 +1,6 @@
 ## Mission statement
 
-_Make life easier for anyone who wants to study and capture parametric dependencies._
+_Make life easier for anyone who wants to study and capture parametric dependencies in data._
 
 In particular this means
 
