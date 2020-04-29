@@ -2,7 +2,7 @@ Gaussian process (GP) regression is a kernel-based technique. It involves invers
 
 ## Inverting the Gram matrix
 
-There are two limiting cases with the gram matrix. The result with respect to the eigenspectrum of the matrix is similar to the uncertainty relation of the Fourier transform. Broad things in one space become narrow in the other, and vice versa.
+There are two limiting cases with the Gram matrix. The result with respect to the eigenspectrum of the matrix is similar to the uncertainty relation of the Fourier transform. Broad things in one space become narrow in the other, and vice versa.
 
 1) Kernels overlap a lot -> full and badly conditioned matrix, narrow spectrum:
 In that case the system should be solved by a truncated eigenvalue decomposition, as only a few eigenvalues will contribute in a narrow spectrum. A good library to do this iteratively is PRIMME, which outperforms usual Lanczos methods ("eigs") by orders of magnitude. Performance is typically a few 0.1s for finding 100 eigenpairs of a matrix with n=1000-2000 rows. The majority of small eigenvalues converges rapidly towards the noise variance (nugget). This allows to easily compute the log-determinant needed for the log marginal likelihood in good approximation.
