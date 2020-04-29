@@ -7,7 +7,7 @@ There are two limiting cases with the gram matrix. The result with respect to th
 1) Kernels overlap a lot -> full and badly conditioned matrix, narrow spectrum:
 In that case the system should be solved by a truncated eigenvalue decomposition, as only a few eigenvalues will contribute in a narrow spectrum. A good library to do this iteratively is PRIMME, which outperforms usual Lanczos methods ("eigs") by orders of magnitude. Performance is typically a few 0.1s for finding 100 eigenpairs of a matrix with n=1000-2000 rows. The majority of small eigenvalues converges rapidly towards the noise variance (nugget). This allows to easily compute the log-determinant needed for the log marginal likelihood in good approximation.
 
-If memory becomes a bottleneck. If n >> 10000 the number of entries n^2 will not fit RAM. Then the linear operator should be evaluated directly instead of storing the matrix, which is possible with iterative eigensolvers. This induces a penalty of factor 10 when using a squared exponential kernel.
+If memory becomes a bottleneck. If n >> 10000 the number of entries n^2 will not fit RAM. Then the linear operator should be evaluated directly instead of storing the matrix. This induces a penalty of factor 10 when using a squared exponential kernel.
 
 2) Kernels overlap little -> sparse and well-conditioned matrix, broad spectrum
 Here it should be better to store the matrix in a sparse format and use a direct solver. Storing eigenvectors becomes memory-intensive, and a LU decomposition, maybe with dropping small values (ILU), is more efficient.  When memory runs out, one has to switch to an iterative solver such as CG or GMRES. 
