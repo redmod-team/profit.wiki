@@ -13,3 +13,8 @@ If memory becomes a bottleneck. If n >> 10000 the number of entries n^2 will not
 Here it should be better to store the matrix in a sparse format and use a direct solver. Storing eigenvectors becomes memory-intensive, and a LU decomposition, maybe with dropping small values (ILU), is more efficient.  When memory runs out, one has to switch to an iterative solver such as CG or GMRES. 
 
 Adding more training points will shift towards 1) while optimizing hyperparameters to finer scales shifts to 2) . Noisy experimental data and well-sampled smooth data will correspond to 1). Undersampled noise-free data that should be interpolated will more tend to 2).
+
+### Strategy for matrices that fit memory
+
+a) Compute first 10 Eigenvalues and extrapolate spectral decay to estimate number of required eigenvalues to compute.
+b) Decide whether Cholesky would be slower or faster. Typically, eigendecomposition is faster when less than 5% of eigenvalues need to be computed.
