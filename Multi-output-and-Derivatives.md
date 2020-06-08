@@ -4,7 +4,7 @@ Goal: Permit multi-output-GPs and derivative/integral observations.
 2) See if GPy supports enough features or if own implementation is needed. Own implementation of derivative observation would use sympy and code generation (Fortran, Cython) and possibly pyccel.
 3) Add also support for integrating kernels (inverse linear operator), such that derivatives are represented by a given kernel, but data are observed for the integrated kernel.
 
-GPFlow looked promising, but is too limited in its multi-output capabilities right now. As we are switching to GPyTorch now, this can be used for conceptual reference, but not be implemented in GPFlow directly.
+GPFlow looked promising, but is too limited in its multi-output capabilities right now, and much too limited on big data. As we are switching to GPyTorch now, this can be used for conceptual reference, but not be implemented in GPFlow directly.
 
 ### References
 
