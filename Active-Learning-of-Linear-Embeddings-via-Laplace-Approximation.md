@@ -1,0 +1,11 @@
+Goal: Implement the following features into proFit and test them on realistic data.
+
+1) Additional variance in posterior due to unknown hyperparameters around their maximum-a-posterior/maximum-likelihood value. This is treated via the Laplace approximation, i.e. fitting a Normal distribution around the optimum.
+2) Describe rotatable tensor of length scales via $exp(-1/2 (x-x0)R^T R(x-x0)^T$ kernel. In the 1D case, $R=1/l$.
+3) Active learning: Where to choose next sampling points to get most information about $R$. This is done where discrepancy in posterior variance between using optimized (MAP) values only and Laplace approximation is biggest.
+
+The referenced work describes how this is done and provides a Matlab implementation.
+
+### References
+* http://auai.org/uai2014/proceedings/individuals/152.pdf
+* https://github.com/rmgarnett
