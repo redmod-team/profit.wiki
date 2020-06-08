@@ -11,3 +11,6 @@ The referenced work describes how this is done and provides a Matlab implementat
 ### References
 * http://auai.org/uai2014/proceedings/individuals/152.pdf
 * https://github.com/rmgarnett
+
+Also:
+* https://papers.nips.cc/paper/4657-active-learning-of-model-evidence-using-bayesian-quadrature.pdf
