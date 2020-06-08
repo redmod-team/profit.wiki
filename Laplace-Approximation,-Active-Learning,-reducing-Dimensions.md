@@ -4,6 +4,8 @@ Goal: Implement the following features into proFit and test them on realistic da
 2) Describe rotatable tensor of length scales via $exp(-1/2 (x-x0)R^T R(x-x0)^T$ kernel. In the 1D case, $R=1/l$.
 3) Active learning: Where to choose next sampling points to get most information about $R$. This is done where discrepancy in posterior variance between using optimized (MAP) values only and Laplace approximation is biggest.
 
+Finally, the system will be able to identify directions in the input space to which the output is less sensitive (long length scale). This is useful for dimensionality reduction.
+
 The referenced work describes how this is done and provides a Matlab implementation.
 
 ### References
