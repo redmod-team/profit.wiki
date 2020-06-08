@@ -1,0 +1,1 @@
+Goal: Enable scalabe GPs for >1000 observation points. Test and integrate GPyTorch with iterative methods on GPUs for realistic data. PyKeops can be useful if matrices won't fit GPU memory anymore.
