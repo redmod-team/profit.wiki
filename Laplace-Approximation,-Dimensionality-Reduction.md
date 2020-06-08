@@ -14,3 +14,4 @@ The referenced work describes how this is done and provides a Matlab implementat
 
 Also:
 * https://papers.nips.cc/paper/4657-active-learning-of-model-evidence-using-bayesian-quadrature.pdf
+* http://papers.nips.cc/paper/7838-automating-bayesian-optimization-with-bayesian-optimization.pdf
