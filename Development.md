@@ -1,4 +1,4 @@
-### Setup and working in parallel
+## Setup and working in parallel
 Workflow is more or less based on https://reflectoring.io/github-fork-and-pull/
 
 * Create a fork of proFit in your own GitHub user account
@@ -11,4 +11,8 @@ Workflow is more or less based on https://reflectoring.io/github-fork-and-pull/
 * Push also writes upstream changes to your fork: `git push`
 * When you want to merge back your changes into upstream, create a pull request on GitHub
 
+## Creating documentation
 
+As many Python packages, we use Sphinx for documentation. Configuration and source files sit in
+`doc/`. Running `make html` inside creates output HTML documentation files in `_build`.
+We still need to make the generated documentation available on readthedocs.
