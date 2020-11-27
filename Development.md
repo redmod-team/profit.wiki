@@ -7,10 +7,10 @@ See also https://blog.sffc.xyz/post/185195398930/why-you-should-use-git-pull-ff-
 * `cd profit`
 * `pip install -e .`
 * Add upstream master as second remote: `git remote add upstream https://github.com/redmod-team/profit.git`
-* Regularily fetch and merge changes from upstream: 
+* Regularily fetch and rebase on changes from upstream: 
   * `git fetch upstream`
   * `git rebase upstream/master`
-* Push also writes upstream changes to your fork: `git push`
+* Push also writes upstream changes to your fork: `git push --force-with-lease`
 * When you want to merge back your changes into upstream, create a pull request on GitHub
 
 ## Creating documentation
