@@ -1,7 +1,7 @@
 
 ***
 
-### Maximilian, Chris 2021-01-21
+### 2021-01-21 Maximilian, Chris
 
 * Brainstorming
 * Discuss organization
