@@ -3,12 +3,21 @@
 
 ### 2021-01-21 Maximilian, Chris
 
-* Brainstorming
-* Discuss organization
-* Start priorization of work
+1. Brainstorming
+2. Discuss organization
+3. Start priorization of work
 
-**Backends**
+#### Unique selling points
+What does proFit offer that other tool's don't?
 
+*
+*
+*
+
+#### Backends
+Which backends do we support in the future?
+
+GPs:
 * GPy
   * Pros:
   * Cons:
@@ -18,5 +27,14 @@
 * Sympy+Fortran
   * Pros:
   * Cons:
+
+PCE:
+* ChaosPy
+  * Pros:
+  * Cons:
+* Fortran code of Roland Preuss
+  * Pros:
+  * Cons:
+
 
 ***
