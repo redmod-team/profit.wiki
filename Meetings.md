@@ -14,6 +14,8 @@ What does proFit offer that other tool's don't?
 *
 *
 
+Compare in particular to https://github.com/UCL-CCS/EasyVVUQ
+
 #### Backends
 Which backends do we support in the future?
 
