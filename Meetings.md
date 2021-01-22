@@ -7,4 +7,10 @@
 * Discuss organization
 * Start priorization of work
 
+Backends
+
+* GPy
+* GPyTorch
+* Sympy+Fortran
+
 ***
