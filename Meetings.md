@@ -7,10 +7,16 @@
 * Discuss organization
 * Start priorization of work
 
-Backends
+**Backends**
 
 * GPy
+  * Pros:
+  * Cons:
 * GPyTorch
+  * Pros:
+  * Cons:
 * Sympy+Fortran
+  * Pros:
+  * Cons:
 
 ***
