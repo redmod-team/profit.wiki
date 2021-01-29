@@ -1,3 +1,10 @@
+### 2021-01-21 Maximilian, Chris
+
+* Presentation progress Maximilian
+* Discussion
+  * Template format: curly braces bad for JSON?
+  * How advanced should hyperparameter optimization be?
+
 ***
 
 ### 2021-01-21 Maximilian, Chris
