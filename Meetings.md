@@ -3,7 +3,8 @@
 * Presentation progress Maximilian
 * Discussion
   * Template format: curly braces bad for JSON?
-  * How advanced should hyperparameter optimization be?
+  * How advanced should hyperparameter optimization be? Or even MCMC?
+  * Field-valued outputs (e.g. 1000x1000 temperature points)? x,y as more input dimensions?
 
 ***
 
