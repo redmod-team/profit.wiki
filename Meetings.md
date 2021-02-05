@@ -1,12 +1,38 @@
+# proFit weekly
+Sync with https://github.com/redmod-team/profit/wiki/Meetings
+
+### 2021-02-12
+
+* Go through issues
+
+---
+
+### 2021-02-05 Maximilian, Robert, Michael, Chris
+
+* Git basics
+* Pull request Maximilian
+* Go through issues ->
+* Discussion
+  * Template format: curly braces bad for JSON or C? Jinja-style with double brackets better?
+
+* Development Documentation: https://github.com/redmod-team/profit/wiki
+* User Documentation: https://readthedocs.org/profit
+
+TODO:
+* Michael, Robert: Send github username to Chris
+
+---
+
 ### 2021-01-29 Maximilian, Chris
 
 * Presentation progress Maximilian
+* Go through issues ->
 * Discussion
-  * Template format: curly braces bad for JSON or C? Jinja-style with double brackets better?
+  * Template format: curly braces bad for JSON or C? Jinja-style with double brackets better? ->
   * How advanced should hyperparameter optimization be? Or even MCMC?
   * Field-valued outputs (e.g. 1000x1000 temperature points)? x,y as more input dimensions?
 
-***
+---
 
 ### 2021-01-21 Maximilian, Chris
 
@@ -77,4 +103,4 @@ PCE:
 * https://github.com/itpplasma/NEO-RT -> next time
 * Issues, planning, code reviews, tests -> next time
 
-***
+
