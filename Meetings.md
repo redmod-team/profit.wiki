@@ -16,7 +16,7 @@ Sync with https://github.com/redmod-team/profit/wiki/Meetings
   * Template format: curly braces bad for JSON or C? Jinja-style with double brackets better?
 
 * Development Documentation: https://github.com/redmod-team/profit/wiki
-* User Documentation: https://readthedocs.org/profit
+* User Documentation: https://profit.readthedocs.io/en/latest/
 
 TODO:
 * Michael, Robert: Send github username to Chris
