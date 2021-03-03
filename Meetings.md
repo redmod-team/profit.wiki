@@ -1,6 +1,31 @@
 # proFit weekly
 Sync with https://github.com/redmod-team/profit/wiki/Meetings
 
+### 2021-03-02 Robert, Chris
+
+* focus on `acluster` (TU Graz, SLURM)
+* focus on `mockup` & `GORILLA`
+* `profit` should run on the cluster
+    * a part of it on the login node, most operations via the job submission
+    * a `dash` server (`profit ui`) will run on the login node
+      via ssh tunneling the user can access it via the browser
+* goal: interactively handling requests (runs, fits, ?)
+    * **Question**: how to handle communication?
+* `easyVVUQ`: in parts similar, different design choices
+* `dask`: overhead, requires server, not really what we need
+* `SLURM`: 
+    * small jobs can be submitted with little resource usage (e.g. for handling messages)
+    * to submit many similar jobs, a `Job Array` should be used
+* **Goal:**
+    * `profit main` runs on the login node, handles messages
+    * computation is done inside jobs (`fit`, `run`)
+    * event-driven communication, iteractive (workers tell main that they are done, or that parts are finished)
+
+### 2021-02-26
+
+* GORILLA
+* ?
+
 ### 2021-02-12
 
 * Go through issues
