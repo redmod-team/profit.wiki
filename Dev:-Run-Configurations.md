@@ -16,6 +16,7 @@
 ### ToDo
 * configuration for each `system` / `interface` / `input` / `output`
   * e.g.: specify for `slurm` to handle pre and postprocessing outside of the job, or that the slurm script is custom
+* split the interface into a message interface and a data interface (eg. messages might be send via rpc, the output data might be more efficient to transfer as a file)
 
 ### Details
 * `worker.custom` makes all `worker` options except `command` irrelevant
