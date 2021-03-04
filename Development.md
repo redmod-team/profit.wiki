@@ -1,3 +1,7 @@
+## Organization
+* Vision board: strategy, use cases and user stories
+* Task board: priorization and tracking work on issues and PRs
+
 ## Setup and working in parallel
 Workflow is more or less based on https://reflectoring.io/github-fork-and-pull/
 See also https://blog.sffc.xyz/post/185195398930/why-you-should-use-git-pull-ff-only
