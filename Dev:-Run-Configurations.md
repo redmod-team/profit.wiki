@@ -5,9 +5,9 @@
 * `system` - specifies the underlying system which is used to spawn runs
 * `interface` - specifies the interface between *runner* and *worker*
 * `worker` - specifies the properties of the *worker*
-  * `input` - specifies the input interface
+  * `pre` - specifies the input interface
   * `command` - the command which starts the simulation
-  * `output` - specifies the output interface
+  * `post` - specifies the output interface
   * `clean` - whether to clean the run directory after execution
   * `time` - whether to record the computation time and add it to the output data
   * `file` - path to a file containing a custom worker (relative to the base directory)
@@ -33,9 +33,9 @@ run:
     system: local
     interface: numpy
     worker:
-        input: template
+        pre: template
         command: simulation
-        output: json
+        post: json
         clean: true
         time: false
         file: worker.py
@@ -44,12 +44,27 @@ run:
 
 ### Choices
 * `system: local, slurm`
-* `interface: numpy, filesystem`
-* `input: template`
-* `output: json, csv, template?`
+* `interface: memmap, filesystem`
+* `pre: template`
+* `post: numpy-txt, json, csv, template?`
 
 ## Implementation
 * *profit* provides two class hierarchies: `Runner` and `Worker`
   * `Runner` consists of two base classes: `InterfaceRunner` and `SystemRunner`
-  * `Worker` consists of three base classes: `InterfaceWorker`, `InputWorker`, `OutputWorker`
+  * `Worker` consists of three base classes: `Interface`, `Preprocessor`, `Postprocessor`
 * subclasses register themselves with a decorator, allowing the use of a global constructor based on keys
+* **potential problem:** all base classes share the namespace and might interfere with each other
+
+## Environment Variables
+* `PROFIT_BASE_DIR`
+* `PROFIT_CONFIG_PATH=$PROFIT_BASE_DIR/profit.yaml`
+* `PROFIT_TEMPLATE_DIR=$PROFIT_BASE_DIR/template` - used by `TemplatePreprocessor`
+* `PROFIT_MEMMAP=$PROFIT_BASE_DIR/interface.npy` - path to the shared file (via `numpy.memmap`) for the `MemmapInterface`
+* `PROFIT_RUN_ID` - identification for each run, integer padded with zeros
+* `PROFIT_ARRAY_ID` - modifier for the run id if an array of runs (e.g. *slurm job array*) is submitted
+  * the *real* run id is then `RUN_ID` + `ARRAY_ID`
+* **TODO:** replace most environment variables with reading from the config
+  * they would have to be set according to the config anyways, and that just looks like pointless overhead
+
+
+
