@@ -27,6 +27,16 @@
   * `PROFIT_BASE_DIR`, `PROFIT_RUN_ID`
   * further configuration is achieved by the worker, who builds himself based on the configuration file (`profit.yaml`) he reads
 
+### Choices
+```
+system: local, slurm
+interface: memmap, filesystem
+pre: template
+post: numpy-txt, json, csv, template?
+```
+
+## Examples
+
 ### Default values
 ```yaml
 run:
@@ -42,11 +52,28 @@ run:
         custom: false
 ```
 
-### Choices
-* `system: local, slurm`
-* `interface: memmap, filesystem`
-* `pre: template`
-* `post: numpy-txt, json, csv, template?`
+### Proposals
+#### Restructure to allow sub-options (2021-03-07)
+```yaml
+run:
+  system:
+    class: local
+  interface:
+    class: memmap
+    path: $BASE_DIR/interface.npy
+  pre:
+    class: template
+    path: $BASE_DIR/template
+  post:
+    class: numpy-txt
+    path: ./simulation.out
+  command: ./simulation
+  clean: true
+  time: false
+  include:
+    - worker.py
+  custom: false 
+```
 
 ## Implementation
 * *profit* provides two class hierarchies: `Runner` and `Worker`
@@ -54,17 +81,17 @@ run:
   * `Worker` consists of three base classes: `Interface`, `Preprocessor`, `Postprocessor`
 * subclasses register themselves with a decorator, allowing the use of a global constructor based on keys
 * **potential problem:** all base classes share the namespace and might interfere with each other
+* **Question:** specify different path origins in the config file
+  * via substitution `$BASE_DIR` or `{base_dir}`
+  * add a link in the run directory to the base directory
+* **Question:** handle config file + default options in `runner`/`worker` or `Config`?
 
 ## Environment Variables
 * `PROFIT_BASE_DIR`
 * `PROFIT_CONFIG_PATH=$PROFIT_BASE_DIR/profit.yaml`
-* `PROFIT_TEMPLATE_DIR=$PROFIT_BASE_DIR/template` - used by `TemplatePreprocessor`
-* `PROFIT_MEMMAP=$PROFIT_BASE_DIR/interface.npy` - path to the shared file (via `numpy.memmap`) for the `MemmapInterface`
 * `PROFIT_RUN_ID` - identification for each run, integer padded with zeros
 * `PROFIT_ARRAY_ID` - modifier for the run id if an array of runs (e.g. *slurm job array*) is submitted
   * the *real* run id is then `RUN_ID` + `ARRAY_ID`
-* **TODO:** replace most environment variables with reading from the config
-  * they would have to be set according to the config anyways, and that just looks like pointless overhead
 
 
 
