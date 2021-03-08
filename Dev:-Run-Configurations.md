@@ -68,6 +68,8 @@ run:
     class: numpy-txt
     path: ./simulation.out
   command: ./simulation
+  stdout: ./stdout
+  stderr: ./stderr
   clean: true
   time: false
   include:
@@ -85,6 +87,10 @@ run:
   * via substitution `$BASE_DIR` or `{base_dir}`
   * add a link in the run directory to the base directory
 * **Question:** handle config file + default options in `runner`/`worker` or `Config`?
+* **Problem:** resizing `numpy.memmap` is problematic
+  * overwriting the file carries the risk of overwriting data which was just written to it (no locking, new data can still be exchanged even if the reference is older)
+  * Possibility: update header in-place and append array in binary
+  * Possibility 2: use `zarr` (https://zarr.readthedocs.io/en/stable/)
 
 ## Environment Variables
 * `PROFIT_BASE_DIR`
