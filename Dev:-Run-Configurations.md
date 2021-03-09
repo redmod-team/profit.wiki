@@ -65,7 +65,7 @@ run:
     class: template
     path: $BASE_DIR/template
   post:
-    class: numpy-txt
+    class: json
     path: ./simulation.out
   command: ./simulation
   stdout: ./stdout
@@ -79,13 +79,16 @@ run:
 
 ## Implementation
 * *profit* provides two class hierarchies: `Runner` and `Worker`
-  * `Runner` consists of two base classes: `InterfaceRunner` and `SystemRunner`
+  * `Runner` consists of two base classes: `InterfaceRunner` and `SystemRunner` (NotImplemented)
   * `Worker` consists of three base classes: `Interface`, `Preprocessor`, `Postprocessor`
+    * in addition `Worker` can be subclassed as well, e.g. to customize the `run` method
 * subclasses register themselves with a decorator, allowing the use of a global constructor based on keys
-* **potential problem:** all base classes share the namespace and might interfere with each other
 * **Question:** specify different path origins in the config file
   * via substitution `$BASE_DIR` or `{base_dir}`
   * add a link in the run directory to the base directory
+  * which path is per default where?
+  * `base_dir` vs `calling_dir` vs `current_run_dir`
+  * path conversion together with default options? `Config` or `runner`/`worker`?
 * **Question:** handle config file + default options in `runner`/`worker` or `Config`?
 * **Problem:** resizing `numpy.memmap` is problematic
   * overwriting the file carries the risk of overwriting data which was just written to it (no locking, new data can still be exchanged even if the reference is older)
