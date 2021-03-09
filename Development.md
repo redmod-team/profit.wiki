@@ -15,7 +15,7 @@ See also https://blog.sffc.xyz/post/185195398930/why-you-should-use-git-pull-ff-
   * `git fetch upstream`
   * `git rebase upstream/master`
 * Push also writes upstream changes to your fork: `git push --force-with-lease`
-* When you want to merge back your changes into upstream, create a pull request on GitHub
+* When you want to merge back your changes into upstream, create a pull request on GitHub. From there on, avoid rebasing and force pushes.
 
 ## Creating documentation
 
