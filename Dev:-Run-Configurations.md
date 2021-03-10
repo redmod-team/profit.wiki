@@ -2,33 +2,25 @@
 **None of the following features have been implemented yet!** [Mar 2021]
 
 ## Options
-| option      | type                | default | description
-| ----------- | ------------------- | ------- | -----------
-| `system`    | *label* or *struct* |
-| `interface` | *label* or *struct* |
-| `pre`       | *label* or *struct* |
-| `post`      | *label* or *struct* |
-| `command`   | shell/bash command  |
-| `clean`     | *boolean*           |
-| `time`      | *boolean*           |
-| `include`   | *path* or *list*    |
-| `custom`    | `false` or *path*   |
+The options are stored in a *struct* / *dict*.
+
+Usually described within the configuration file `profit.yaml` as the subgroup `run`.
 
 
+| option      | type                | default    | description
+| ----------- | ------------------- | ---------- | -----------
+| `system`    | *label* or *struct* | `local`    | specifies the underlying system which is used to spawn runs
+| `interface` | *label* or *struct* |            | specifies the communication between *runner* and *worker*
+| `pre`       | *label* or *struct* | `template` | specifies the preprocessor / how the input is supplied
+| `post`      | *label* or *struct* |            | specifies the postprocessor / how the output is collected
+| `command`   | shell/bash command  |            | the command which starts the simulation
+| `clean`     | *boolean*           | `true`     | whether to clean the run directory after execution
+| `time`      | *boolean*           | `false`    | whether to record the computation time and add it to the output data
+| `include`   | *path* or *list*    |            | paths to files containing custom workers (relative to the base directory)
+| `custom`    | *boolean*           | `false`    | whether the *command* integrates it's own worker (overrides most other settings)
 
-* `system` - specifies the underlying system which is used to spawn runs
-* `interface` - specifies the interface between *runner* and *worker*
-* `pre` - specifies the input interface
-* `post` - specifies the output interface
-* `command` - the command which starts the simulation
-* `clean` - whether to clean the run directory after execution
-* `time` - whether to record the computation time and add it to the output data
-* `file` - path to a file containing a custom worker (relative to the base directory)
-* `custom` - whether the worker is custom
 
 ### ToDo
-* configuration for each `system` / `interface` / `input` / `output`
-  * e.g.: specify for `slurm` to handle pre and postprocessing outside of the job, or that the slurm script is custom
 * split the interface into a message interface and a data interface (eg. messages might be send via rpc, the output data might be more efficient to transfer as a file)
 
 ### Details
@@ -104,9 +96,13 @@ run:
 ## Environment Variables
 * `PROFIT_BASE_DIR`
 * `PROFIT_CONFIG_PATH=$PROFIT_BASE_DIR/profit.yaml`
-* `PROFIT_RUN_ID` - identification for each run, integer padded with zeros
+* `PROFIT_RUN_ID` - identification for each run, integer (padding with zeros is done by worker)
 * `PROFIT_ARRAY_ID` - modifier for the run id if an array of runs (e.g. *slurm job array*) is submitted
   * the *real* run id is then `RUN_ID` + `ARRAY_ID`
 
+## Reserved Data Keys
+The following *keys* (variable names) are used by *profit* internally.
+* `DONE`
+* `TIME`
 
 
