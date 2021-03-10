@@ -9,7 +9,7 @@ Usually described within the configuration file `profit.yaml` as the subgroup `r
 
 | option      | type                | default    | description
 | ----------- | ------------------- | ---------- | -----------
-| `system`    | *label* or *struct* | `local`    | specifies the underlying system which is used to spawn runs
+| `runner`    | *label* or *struct* | `local`    | specifies the underlying system which is used to spawn runs
 | `interface` | *label* or *struct* |            | specifies the communication between *runner* and *worker*
 | `pre`       | *label* or *struct* | `template` | specifies the preprocessor / how the input is supplied
 | `post`      | *label* or *struct* |            | specifies the postprocessor / how the output is collected
@@ -33,7 +33,7 @@ Usually described within the configuration file `profit.yaml` as the subgroup `r
   * further configuration is achieved by the worker, who builds himself based on the configuration file (`profit.yaml`) he reads
 
 ### Choices
-* `system`
+* `runner`
   * `local`
   * `slurm` (planned)
 * `interface`
@@ -54,7 +54,7 @@ Usually described within the configuration file `profit.yaml` as the subgroup `r
 ### Restructure to allow sub-options (2021-03-07)
 ```yaml
 run:
-  system:
+  runner:
     class: local
   interface:
     class: memmap
@@ -92,6 +92,7 @@ run:
   * overwriting the file carries the risk of overwriting data which was just written to it (no locking, new data can still be exchanged even if the reference is older)
   * Possibility: update header in-place and append array in binary
   * Possibility 2: use `zarr` (https://zarr.readthedocs.io/en/stable/)
+* internally data is passed around / organized using `numpy` *structured arrays*
 
 ## Environment Variables
 * `PROFIT_BASE_DIR`
