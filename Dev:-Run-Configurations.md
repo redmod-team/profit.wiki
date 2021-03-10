@@ -2,16 +2,29 @@
 **None of the following features have been implemented yet!** [Mar 2021]
 
 ## Options
+| option      | type                | default | description
+| ----------- | ------------------- | ------- | -----------
+| `system`    | *label* or *struct* |
+| `interface` | *label* or *struct* |
+| `pre`       | *label* or *struct* |
+| `post`      | *label* or *struct* |
+| `command`   | shell/bash command  |
+| `clean`     | *boolean*           |
+| `time`      | *boolean*           |
+| `include`   | *path* or *list*    |
+| `custom`    | `false` or *path*   |
+
+
+
 * `system` - specifies the underlying system which is used to spawn runs
 * `interface` - specifies the interface between *runner* and *worker*
-* `worker` - specifies the properties of the *worker*
-  * `pre` - specifies the input interface
-  * `command` - the command which starts the simulation
-  * `post` - specifies the output interface
-  * `clean` - whether to clean the run directory after execution
-  * `time` - whether to record the computation time and add it to the output data
-  * `file` - path to a file containing a custom worker (relative to the base directory)
-  * `custom` - whether the worker is custom
+* `pre` - specifies the input interface
+* `post` - specifies the output interface
+* `command` - the command which starts the simulation
+* `clean` - whether to clean the run directory after execution
+* `time` - whether to record the computation time and add it to the output data
+* `file` - path to a file containing a custom worker (relative to the base directory)
+* `custom` - whether the worker is custom
 
 ### ToDo
 * configuration for each `system` / `interface` / `input` / `output`
@@ -28,32 +41,25 @@
   * further configuration is achieved by the worker, who builds himself based on the configuration file (`profit.yaml`) he reads
 
 ### Choices
-```
-system: local, slurm
-interface: memmap, filesystem
-pre: template
-post: numpy-txt, json, csv, template?
-```
+* `system`
+  * `local`
+  * `slurm` (planned)
+* `interface`
+  * `memmap`
+  * `filesystem` (proposed)
+  * `stdio` (proposed)
+  * `jsonrpc` (proposed)
+  * `sql` (proposed)
+* `pre`
+  * `template`
+* `post`
+  * `json`
+  * `csv` (proposed)
+  * `template` (proposed, no idea how)
 
 ## Examples
 
-### Default values
-```yaml
-run:
-    system: local
-    interface: numpy
-    worker:
-        pre: template
-        command: simulation
-        post: json
-        clean: true
-        time: false
-        file: worker.py
-        custom: false
-```
-
-### Proposals
-#### Restructure to allow sub-options (2021-03-07)
+### Restructure to allow sub-options (2021-03-07)
 ```yaml
 run:
   system:
