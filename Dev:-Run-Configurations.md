@@ -14,11 +14,14 @@ Usually described within the configuration file `profit.yaml` as the subgroup `r
 | `pre`       | *label* or *struct* | `template` | specifies the preprocessor / how the input is supplied
 | `post`      | *label* or *struct* |            | specifies the postprocessor / how the output is collected
 | `command`   | shell/bash command  |            | the command which starts the simulation
+| `stdout`    | `null` or *path*    | `null`     | where the simulation's stdout should be redirected to, `null` means insertion into the worker's stdout
+| `stderr`    | `null` or *path*    | `null`     | where the simulation's stderr should be redirected to, `null` means insertion into the worker's stderr
 | `clean`     | *boolean*           | `true`     | whether to clean the run directory after execution
 | `time`      | *boolean*           | `false`    | whether to record the computation time and add it to the output data
-| `include`   | *path* or *list*    |            | paths to files containing custom workers (relative to the base directory)
+| `include`   | *path* or *list*    | *empty*    | paths to files containing custom workers (relative to the base directory)
 | `custom`    | *boolean*           | `false`    | whether the *command* integrates it's own worker (overrides most other settings)
 
+`Runner.handle_config` processes `runner`, `include` and `custom` and calls `handle_config` for the specified `Runner`, `RunnerInterface` and default `Worker`. All other options are handled by `Worker.handle_config` and the suboptions are handled by their specified classes. `RunnerInterface` handles the `interface` suboptions instead of `Interface`.
 
 ### ToDo
 * split the interface into a message interface and a data interface (eg. messages might be send via rpc, the output data might be more efficient to transfer as a file)
