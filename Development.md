@@ -20,5 +20,4 @@ See also https://blog.sffc.xyz/post/185195398930/why-you-should-use-git-pull-ff-
 ## Creating documentation
 
 As many Python packages, we use Sphinx for documentation. Configuration and source files sit in
-`doc/`. Running `make html` inside creates output HTML documentation files in `_build`.
-We still need to make the generated documentation available on readthedocs.
+`doc/`. Running `make html` inside creates output HTML documentation files in `_build`. The official documentation is generated from the github repository and published on https://profit.readthedocs.io
