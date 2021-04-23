@@ -1,22 +1,75 @@
-# proFit weekly
-Sync with https://pad.gwdg.de/lOiz56TIS4e5E9-92q-2MQ?both#
+# proFit meetings
+Sync with https://github.com/redmod-team/profit/wiki/Meetings
+Zoom: https://zoom.us/j/95105042313?pwd=MVRMOGx2RzFUblRnM0lmMHpWWkYzdz09
+
+### 2021-04-23 weekly
+
+### 2021-04-16 weekly
+* Michael: Visualization
+    * logarithmic axis
+    * color in 2D plot
+    * discuss layout, 'add filter', future features
+    * error bars
+* Robert: strange fit behaviour
+    * constant arguments
+    * logarithmic axis
+* Maximilian: show Active Learning graphically
+* Links
+    * Origin error bars https://www.youtube.com/watch?v=Mt7jVAYCnkA
+    * https://help.ubuntu.com/community/SSH/OpenSSH/PortForwarding
+    * https://slurm.schedmd.com/quickstart.html
+
+### 2021-04-08 weekly
+* Basics
+    * [ ] Maximilian + Chris: Encoder, decoder (pre/post fit) or
+          encode, decode methods
+    * Future: nonlinear autoencoder in addition to PCA
+    * [x] Maximilian: User should configure possible fixed $\sigma_n$
+    * [ ] Maximilian + Chris: Handle heteroscedastic data. Encoder/Decoder?
+        * 1) Measure empirical variance (subtract moving average, get statistics)
+        * 2) Rescale data by this variance -> rescaled data have constant variance
+        * 3) Profit.
+        * "Pure" solution: Parameterized model of noise variance depending on x
+* Test cases
+    * GORILLA: https://github.com/krystophny/gorilla
+        * [x] Robert + Chris: Check acluster and NetCDF
+    * Algae: https://github.com/redmod-team/DiatomGrowth
+* Cluster
+    * Chris has asked for VSC access, awaiting reply
+    * Robert supports full node OpenMP SLURM
+        * Default: no e-mails
+    * [ ] Chris: Test on IPP hardware when merged
+    * Chris: explanation of OpenMP, MPI, SIMD
+        * https://hpc-wiki.info/hpc/Parallel_Programming
+* Visualization
+    * [x] 2D: color of surfaces should match marker color
+* Linear regression
+    * Next Friday, Francesco presents some results
+* PR on linear dimension reduction merged (API)
+    * [x] explanation by Chris
+    * How to add to frontend? -> Encoder+Decoder
+* Coding standard
+    * Docstring style for function parameters: Google? https://profit.readthedocs.io/en/latest/profit.sur.html#profit-sur-linear-reduction-module
+    * WIP commit message: "wip Doing Stuff" and fixup / squash in the end with `git rebase -i`: https://medium.com/@slamflipstrom/a-beginners-guide-to-squashing-commits-with-git-rebase-8185cf6e62ec
+    * Draft pull requests
+    * [x] Robert: CONTRIBUTING.md file from https://github.com/redmod-team/profit/wiki/Development
 
 ### 2021-04-02 weekly
 * Robert: Slurm & ZeroMQ works
     * Slurm needs some refinement still
-    * [ ] Chris: VSC cluster access
+    * [x] Chris: VSC cluster access
 * Codes: 
-    * [ ] Chris / Michael Eder: GORILLA ?
+    * [x] Chris / Michael Eder: GORILLA ?
     * [ ] Chris: Algae
         * Make repo accessible
         * Replace hardcoded stuff by config file 
 * Michael: Visualization
     * fit + multiple fits + fit variance in 1D + 2D works now
     * need to get either fit variance sig_fit or full data variance = sig_fit + sig_n. For visualization the latter is better. e.g. `predict_f` versus `predict_y` in gpflow
-    * [ ] Maximilian: add option to predict.
+    * [x] Maximilian: add option to predict.
     * [ ] show full variance per default
-    * [ ] fit as contour plot, data as coloured markers
-    * [ ] 3d contour plot / isosurface plot: input as 3d, color as output
+    * [x] fit as contour plot, data as coloured markers
+    * [x] 3d contour plot / isosurface plot: input as 3d, color as output
 * Maximilian: Surrogate classes
     * class structure
     * auto detect which model to load
@@ -103,9 +156,51 @@ $a = (L\,dm/d\boldsymbol{\theta})^2$
 * GORILLA
 * ?
 
-### 2021-02-12
+### 2021-02-19
 
 * Go through issues
+---
+### 2021-02-16 Michael, Chris
+
+* Slices in medium-dimensional spaces
+    * Example: x, y, z and 1D slice in x
+        * x ... x-axis
+        * y $\in$ (y1, y2), z $\in$ (z1, z2)
+    * Manual with sliders
+        * a) 2 slider: 1 for center, 1 for width
+        * b) 1 range slider
+        * c) 1 range slider with moveable center
+        * Manual multidimensional?
+    * Automatic: select only center and choose width according to 
+      number of points inside. Slider for number of points.
+    * Distance from hyperplane cut and transparency
+    * Dimensions
+        * 1D: points on curve for f
+        * 2D: points on surface plot, color plot for f
+        * 3D: color plot for f
+    * Testing 
+        * algae data
+        * $\sin(x1)\cdot\cos(x2)\cdot\dots$ with some random noise (mockup)
+
+* Plot surrogate model / fit
+    * Dimensions
+        * 1D: curve for f
+        * 2D: surface plot, contour plot for f
+        * 3D: contour plot for f
+    * Optionally
+        * with points
+        * with confidence intervals
+        * as density plot for probability (sample from fit)
+    * Testing with $\sin(x1)*\cos(x2)*..$
+
+* Principal components and weights
+
+
+### 2021-02-09 Maximilian, Chris
+* Merged pull request
+* Requirements:
+    * At least linear mean model with uncertainties. Could be realized either by R&W 2.7 or a sum kernel as in https://github.com/GPflow/GPflow/issues/1359 . Reason: uncertainty must grow when extrapolating.
+    * Derivative observation and prediction. Needs Matrix-valued kernels (multivariate GP). See GPy DiffKern and MultioutputGP or https://docs.gpytorch.ai/en/v1.1.1/examples/08_Advanced_Usage/Simple_GP_Regression_Derivative_Information_1d.html
 
 ---
 
