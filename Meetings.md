@@ -1,8 +1,35 @@
 # proFit meetings
 Sync with https://github.com/redmod-team/profit/wiki/Meetings
+
 Zoom: https://zoom.us/j/95105042313?pwd=MVRMOGx2RzFUblRnM0lmMHpWWkYzdz09
 
 ### 2021-04-23 weekly
+* Michael: Visualization
+    * Robert: new GORILLA data
+    * reorganize layout
+    * errorbars
+    * #samples for fit (#predictions or #points better)
+    * dropdown for filter
+* Francesco:
+    * ChaosPy supports regression, but not error bars, they were added.
+    * https://chaospy.readthedocs.io/en/master/user_guide/quadrature.html?highlight=hermite#statistician-vs-physicists
+    * [ ] Robert, Michael: help with PyCharm and WSL
+    * [ ] Chris: Check extra noise beyond fit error
+* General:
+    * Bigger endeavours (projects) should be tracked as pull request right away (draft as card or issue): https://github.com/github/hub/commit/4f70dd126f46dec14fc341c97c18efae417743c7
+    * Space-filling points needed by Halton and/or active learning 
+      ChaosPy: https://chaospy.readthedocs.io/en/master/user_guide/sampling.html
+    * [ ] Maximilian: Encoder/decoder for rescaling data before fit
+    * [ ] Robert: How to commit jupyter notebooks, CONTRIBUTING
+    * [ ] Maximilian: How to document new arguments to inherited classes
+    * [ ] Robert: local merges, CONTRIBUTING
+* Testing:
+    * A new project board to collect observations during testing
+      https://github.com/redmod-team/profit/projects/7
+    * [ ] Chris: Testing with algae and some mockup for dimension reduction, MPCDF cluster
+    * [ ] Francesco: New user perspective
+    * [ ] Maximilian: Details and unit tests
+    * [ ] Robert: Breaking fits and UI in more dimensions, Gorilla
 
 ### 2021-04-16 weekly
 * Michael: Visualization
